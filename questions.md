@@ -69,3 +69,6 @@ Sturctured is better
 | Critical startup failure | CRITICAL | Model file missing, can't load |
 | Server shutdown | INFO | Post-yield code runs |
 
+
+
+### How to intercept Pydantic validation errors with FastAPI's exception handlers, e.g., to log them.

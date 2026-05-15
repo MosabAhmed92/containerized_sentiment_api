@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, HTTPException
 from schemas import ClassifyRequest, ClassifyResponse
 from contextlib import asynccontextmanager
 from loader import load_model_tokenizer
@@ -7,9 +7,6 @@ from loguru import logger
 import time
 
 model_path = "./models/classifier1"
-
-
-
 
 
 @asynccontextmanager
@@ -29,10 +26,7 @@ async def lifespan(app : FastAPI):
     # Nothing to clean up — Python Grabage Collector handles model on shutdown
 
 
-
-
 app = FastAPI(lifespan=lifespan)
-
 
 
 @app.get("/")
@@ -45,12 +39,20 @@ def root():
 
 @app.post("/classify", response_model=ClassifyResponse)
 def classify(request : Request, request_body : ClassifyRequest):
-    model = request.app.state.model
-    tokenizer = request.app.state.tokenizer
-    config = request.app.state.config
-    label, score = predict_text(text = request_body.text, model = model, tokenizer = tokenizer, config = config)
-    return ClassifyResponse(label = label, score = score)
-
+    start = time.perf_counter()
+    try:
+        model = request.app.state.model
+        tokenizer = request.app.state.tokenizer
+        config = request.app.state.config
+        label, score = predict_text(text = request_body.text, model = model, tokenizer = tokenizer, config = config)
+        duration_ms = (time.perf_counter() - start) * 1000
+        logger.info(f"Reuest Handled Sucessfully ... with a duration of {duration_ms} \n ", text = request_body.text, label = label, score = score)
+        return ClassifyResponse(label = label, score = score)
+    except Exception as e :
+            
+            duration_ms = (time.perf_counter() - start) * 1000
+            logger.error(f"Request Failed ... duration {duration_ms} ", text = request_body.text, error = str(e))
+            raise HTTPException(status_code=500, detail = "Prediction Failed ,,, try again later")
 
 
 @app.get("/health_check")
