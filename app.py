@@ -63,4 +63,3 @@ def status_ready(request : Request):
         return {"Status" : "live and ready to serve "}
     else:
         raise HTTPException(status_code=503, detail = 'not ready')
-    
