@@ -1,0 +1,14 @@
+test.ipynb 
+__pycache__
+.vscode
+download_model.py 
+questions.md
+references.md
+.git/
+.gitignore 
+try_loguru.py 
+.dockerignore
+project_card.md
+.DS_Store
+*.pyc
+Dockerfile
