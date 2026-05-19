@@ -226,3 +226,6 @@ Now's a good moment to add the four core terms to `glossary.md`:
 - **Build vs. run** — `docker build` makes an image from a Dockerfile; `docker run` makes a container from an image.
 
 One sentence each, your own words. Don't write more.
+
+
+### What is gunicorn, and why would you run multiple uvicorn workers?
