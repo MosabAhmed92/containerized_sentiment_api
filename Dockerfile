@@ -1,5 +1,4 @@
 ## STAGE.1 -- Builder
-
 FROM python:3.11-slim AS builder
 
 #create Environment
@@ -30,7 +29,6 @@ COPY . .
 RUN useradd -m nonroot
 
 USER nonroot
-
 
 EXPOSE 8000
 
