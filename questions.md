@@ -580,16 +580,21 @@ One sentence each, your own words. Don't write more.
 
 ### What is gunicorn, and why would you run multiple uvicorn workers?
 
-  
+- uvicorn -- concurrency -->> one processor handles all the requests 
+
+- gunicorn -- parallelism -->> multiple processors (uvicorn workers) handles the requests under the supervision of the gunicorn. each worker loads its own copy of the model into memory. That's the trade-off you learned (2 workers = 2× model RAM)
+
   
   
   
 
 ### when do i need to have a root user and a non root user in docker ?
 
-  
-  
-  
+- root is the default; it can do anything in the container.
+- you switch to non-root deliberately to limit damage.
+- if the app is compromised, a non-root attacker is boxed into low privileges instead of controlling everything.
+
+
 
 ### Multi-Stage in Docker !
 
