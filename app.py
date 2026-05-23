@@ -8,7 +8,6 @@ import time
 
 model_path = "./models/classifier1"
 
-
 @asynccontextmanager
 async def lifespan(app : FastAPI):
     # before startup
